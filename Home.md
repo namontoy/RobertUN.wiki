@@ -44,3 +44,6 @@ Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, 
     │       └── api.go  
     └── README.md  
 ```
+
+Ahora, para evitar problemas, cada "Feature" debe crear su propio branch, de forma que el trabajo de una persona no afecte a las demás, utilizando una idea relaciona a git que dice "branch early, branch often". Esta estrategia se explica muy bien de la siguiente manera:
+_"Branch early, branch often" is a software development best practice that encourages creating new branches in a version control system, like Git, for new features, bug fixes, or experiments. This approach isolates work, reduces the risk of conflicts, and keeps the main codebase stable._
