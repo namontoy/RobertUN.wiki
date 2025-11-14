@@ -11,11 +11,11 @@ Este proyecto esta subdividido en multiples subproyectos relacionados con el equ
 * Control y sensado de corriente
 
 Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, de forma que dentro del repo se tenga toda la información y la evolución de los diferentes elementos que lo componen.
-
+```
   RobertUN/  
     │  
     ├── Sistema_Potencia/  
-    │      ├── Arduino/  
+    │   ├── Arduino/  
     │   │   └── <programa>.ino  
     │   └── C/  
     │       └── program.c  
@@ -43,3 +43,4 @@ Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, 
     │   └── go/  
     │       └── api.go  
     └── README.md  
+```
