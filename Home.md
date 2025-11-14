@@ -3,7 +3,7 @@ The main goal of this wiki is to show the road and challenges to develop an expl
 
 # Alguna información para tener en cuenta.
 Este proyecto esta subdividido en multiples subproyectos relacionados con el equipo: 
-* control de potencia
+* Control de potencia
 * Diseño mecánico
 * Visión artificial
 * Brazo robótico
