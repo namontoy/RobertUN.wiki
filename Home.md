@@ -15,7 +15,7 @@ Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, 
   RobertUN/  
     │  
     ├── Sistema_Potencia/  
-    │   ├── Arduino/  
+    │      ├── Arduino/  
     │   │   └── <programa>.ino  
     │   └── C/  
     │       └── program.c  
