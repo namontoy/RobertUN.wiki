@@ -36,7 +36,15 @@ Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, 
     │       └── <pieza>.jpeg  
     │   └── blueprints/  
     │       └── <pieza>.pdf  
-    │  
+    │
+    ├── Artificial_Vision/  
+    │   ├── Scripts/  
+    │   │   └── <file_X>.sh 
+    │   └── Yolo/  
+    │       └── <file>.py  
+    │   └── ZED/  
+    │       └── <file>.py 
+    │
     ├── feature-B/  
     │   ├── javascript/  
     │   │   └── ui.js  
