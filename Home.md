@@ -39,11 +39,12 @@ Debido a esto, cada subproyecto tiene su propia carpeta dentro del reposiotrio, 
     │
     ├── Artificial_Vision/  
     │   ├── Scripts/  
-    │   │   └── <file_X>.sh 
+    │   │   └── install_yolo_deps.sh 
     │   └── Yolo/  
     │       └── <file>.py  
     │   └── ZED/  
     │       └── <file>.py 
+    │   └── ArtificialVisionDocumentation.pdf
     │
     ├── feature-B/  
     │   ├── javascript/  
