@@ -1,1 +1,0 @@
-# Necesidad del control de potencia en el Rover

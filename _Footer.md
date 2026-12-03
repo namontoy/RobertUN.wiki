@@ -1,0 +1,3 @@
+RobertUN · Universidad Nacional de Colombia, Sede Medellín · Proyecto 63611 (QUIPU 203010046259), financiado por la Convocatoria Nacional de proyectos de investigación, creación artística e innovación 2024 (VRI).
+
+**Licencias:** hardware (KiCad, Gerber, CAD, planos) [CERN-OHL-S v2](https://ohwr.org/cern_ohl_s_v2.txt) · firmware y software [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) · documentación, fotos e informes [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Los trabajos de grado pertenecen a sus autores. El código generado por STM32CubeMX conserva la licencia de STMicroelectronics.
