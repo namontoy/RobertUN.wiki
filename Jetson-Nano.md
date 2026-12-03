@@ -1,4 +1,4 @@
-> **Autor: Jose Molina.** Esta guía, escrita en noviembre de 2025, explica cómo configurar una Jetson Nano y se conserva en su idioma original (inglés). El cómputo a bordo del rover actual es una Jetson Orin Nano: ver [Software y ROS 2](Software-y-ROS-2).
+> **Autor: Jose Aldair Molina.** Esta guía, escrita en noviembre de 2025, explica cómo configurar una Jetson Nano y se conserva en su idioma original (inglés). El cómputo a bordo del rover actual es una Jetson Orin Nano: ver [Software y ROS 2](Software-y-ROS-2).
 
 # Jetson Nano Configuration Guide
 

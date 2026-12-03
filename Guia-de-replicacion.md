@@ -40,7 +40,8 @@ Detalle en [Mecánica](Mecanica).
 1. Enviar al fabricante las carpetas `gerbers/` de la [PDB v2.2](https://github.com/namontoy/RobertUN/tree/informe-final-63611/hardware/PDB_v2/gerbers) (una placa) y del [módulo de rueda](https://github.com/namontoy/RobertUN/tree/informe-final-63611/hardware/WheelModule/gerbers) (seis placas).
 2. Soldar los componentes siguiendo los esquemáticos en PDF de cada carpeta.
 3. Las dos ruedas centrales usan la misma placa, pero no llevan el motor NEMA 17 ni su driver.
-4. No fabricar `BoardRover2/`: es una versión obsoleta.
+4. La resistencia de terminación R4 (120 Ω) aparece en todas las placas porque la placa es genérica, pero solo se suelda en los dos nodos de los extremos del bus. Si el módulo SN65HVD230 trae su propia resistencia de 120 Ω, hay que retirarla en los nodos intermedios.
+5. No fabricar `BoardRover2/`: es una versión obsoleta.
 
 Detalle en [Electrónica y potencia](Electronica-y-potencia).
 
@@ -57,20 +58,21 @@ Detalle en [Firmware y bus CAN](Firmware-y-bus-CAN).
 
 ## 5. Cómputo y software
 
-1. Instalar ROS 2, el ZED SDK y `zed-ros2-wrapper` en la Jetson Orin Nano.
+1. Instalar ROS 2, el ZED SDK y `zed-ros2-wrapper` en la Jetson Orin Nano, siguiendo la [guía de la Jetson Orin Nano con la ZED 2i](Guia-Jetson-Orin-Nano-ZED-2i).
 2. Conectar la ZED 2i a la Jetson y el controlador CAN de la Jetson al bus mediante un transceptor SN65HVD230.
 
 Detalle en [Software y ROS 2](Software-y-ROS-2).
 
-- [pendiente: guía de configuración de la Jetson Orin Nano con la ZED 2i y ROS 2]
 - [pendiente: paquetes ROS 2 del rover]
 
 ## 6. Integración y pruebas
 
 1. Conectar la batería a la PDB y cada rama de la PDB a su nodo.
-2. Unir los seis nodos y la Jetson en el bus CAN a 250 kbit/s, en cadena.
+2. Unir los seis nodos y la Jetson en el bus CAN a 250 kbit/s, en cadena (orden previsto: rueda 1, 2, 3, Jetson, 4, 5, 6). Con todo apagado, medir entre CANH y CANL cada vez que se agrega un nodo: con dos terminaciones se leen unos 60 Ω; unos 40 Ω indican una tercera resistencia que sobra. Ver [Conectores y cableado](Electronica-y-potencia#conectores-y-cableado).
 3. Verificar el tráfico del bus con el adaptador CANable desde otro PC: cada nodo envía un mensaje HEARTBEAT periódico.
 4. Probar cada rueda por separado antes de mover el rover completo.
 
-- [pendiente: diagrama de cableado y terminación del bus CAN]
+Antes de energizar, revisar las [reglas de seguridad eléctrica](Electronica-y-potencia#reglas-de-seguridad-eléctrica): tierras antes que potencia, no conectar ni desconectar los XT60 con el sistema energizado y no alimentar las placas desde el ST-Link o el adaptador USB-serial.
+
+- [pendiente: diagrama de cableado con longitudes]
 - [pendiente: procedimiento de prueba del rover completo]

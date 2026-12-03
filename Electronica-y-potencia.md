@@ -17,7 +17,8 @@ Componentes principales según el [esquemático](https://github.com/namontoy/Rob
 | Componente | Cantidad |
 | --- | --- |
 | Fusibles SMD 1206 | 6 |
-| Conectores de salida JST-XH de 2 pines | 6 |
+| Conectores de salida Molex SL de 2 pines (`OUT1` a `OUT6`) | 6 |
+| Conectores JST-XH de 2 pines (`J1` a `J6`), uno en serie entre cada fusible y su salida | 6 |
 | MOSFET de canal P NDP6020P | 6 |
 | Transistores 2N3904 | 6 |
 | LED | 12 |
@@ -25,22 +26,50 @@ Componentes principales según el [esquemático](https://github.com/namontoy/Rob
 | Buffer 74HC125 | 1 |
 | Regulador LM7805 | 1 |
 | Tarjeta WeAct STM32F446 (módulo) | 1 |
-| Conectores Molex SL de 2 pines (`J_CS_BATT` y `USART`) | 3 |
+| Conectores Molex SL de 2 pines de señales (`J_CS_BATT2`, `J_CS_BATT3`, `I2C1`, `USART1`) | 4 |
+| Conectores XT60 (`BATT1` a `BATT4`, `BATT1J1`, `BATT2J1` y `MS1`) | 7 |
+| Zócalos para sensores de corriente ACS712 | 3 |
+
+Las salidas usan conectores Molex SL porque aceptan cable de mayor calibre que los JST-XH.
+
+**Funcionamiento**, según el esquemático (la PDB todavía no tiene firmware en el repositorio):
+
+- La batería entra por conectores XT60.
+- Cada rama tiene un MOSFET de canal P NDP6020P en el lado positivo. Lo activa un transistor 2N3904 y la protege un fusible.
+- La tarjeta STM32F446 controla las seis ramas por SPI, a través del buffer 74HC125 y del registro de desplazamiento 74HC595.
+- El STM32F446 mide con su ADC el voltaje de las líneas de batería y tiene zócalos para tres sensores de corriente ACS712.
+- La placa tiene conectores I2C y USART, y un regulador LM7805 de 5 V.
+- El presupuesto previsto es de unos 3–4 A por rama. El valor de los fusibles se fija cuando se mida la corriente real de los motores.
 
 - [pendiente: valor nominal de los fusibles]
-- [pendiente: conector y rango de voltaje de la entrada de batería]
-- [pendiente: descripción del funcionamiento de la PDB (encendido de cada rama, función del STM32F446)]
+- [pendiente: rango de voltaje de la entrada de batería]
+- [pendiente: función de los conectores JST-XH en serie con cada salida]
 
 ## Placa de control del módulo de rueda
 
 Las seis ruedas usan la misma placa. Las dos ruedas centrales no giran, así que no llevan el motor de dirección NEMA 17 ni su driver MKS SERVO42C.
 
 - **Microcontrolador:** tarjeta WeAct STM32F446 (STM32F446RE), montada como módulo.
-- **Alimentación:** cada placa tiene un regulador conmutado local de 12–13,5 V a 3,3 V.
+- **Alimentación:** la placa recibe el voltaje de la batería (VBAT) por un conector XT60 y un interruptor basculante. Dos módulos reductores DC/DC (YKS MC00100) generan 12 V y 3,3 V a partir de VBAT.
 - **Comunicación:** bus CAN a 250 kbit/s con los demás nodos; el motor de dirección se gobierna por UART.
-- **Conectores** según el [esquemático](https://github.com/namontoy/RobertUN/blob/informe-final-63611/hardware/WheelModule/WheelModule_esquematico.pdf): uno XT60, JST-XH de 2, 3 y 6 pines, y zócalos de pines de 6 y 7 posiciones.
 - **Identidad del nodo:** un interruptor DIP de 4 posiciones (ver [Firmware y bus CAN](Firmware-y-bus-CAN)).
-- [pendiente: función de cada conector de la placa]
+- **Terminación del bus:** la placa tiene un lugar para una resistencia de 120 Ω (`R4`) entre CANL y CANH. Se suelda solo en los dos nodos de los extremos del bus.
+
+Conectores, según el [esquemático](https://github.com/namontoy/RobertUN/blob/informe-final-63611/hardware/WheelModule/WheelModule_esquematico.pdf):
+
+| Referencia | Tipo | Función |
+| --- | --- | --- |
+| `J1` | XT60 | Entrada de batería |
+| `SW1` | Interruptor basculante RF1-1A-DC-2-R-1 | Encendido de la placa |
+| `J2` | JST-XH de 6 pines | Driver de dirección MKS SERVO42C (alimentación y UART) |
+| `J3`, `J4` | JST-XH de 3 pines | Entrada y salida del bus CAN (CANL, CANH, GND) |
+| `J5` | JST-XH de 2 pines | Alimentación del encoder |
+| `J6` | JST-XH de 2 pines | Canales A y B del encoder |
+| `J7` | JST-XH de 2 pines | Salida al motor de tracción |
+| `U2` | Zócalo de 6 pines | Módulo transceptor CAN SN65HVD230 |
+| `U3`, `U3.1` | Zócalos de 7 pines | Módulo del puente H DRV8874 del motor de tracción |
+| `U4`, `U5` | Módulos YKS MC00100 | Reductores DC/DC de 12 V y 3,3 V |
+| `SW2` | DIP de 4 posiciones TE 2461924-1 | Identidad del nodo |
 
 ## Sensado de corriente
 
@@ -55,13 +84,31 @@ El trabajo de grado de Emir Andrés Pérez Flórez (Ingeniería Física, 2025), 
 
 ## Conectores y cableado
 
-- [pendiente: diagrama de cableado del rover (batería, PDB, nodos, Jetson)]
-- [pendiente: calibre de los cables de potencia y de las ramas]
-- [pendiente: cableado y terminación del bus CAN]
+Lo decidido en el diseño, aún sin montar en el rover:
+
+- **Potencia:** distribución radial desde la PDB, ubicada cerca de la Jetson. La PDB es el punto común de tierra: allí se unen el negativo de la batería, los retornos de las seis ramas y la tierra de la Jetson.
+- **Bus CAN:** una sola línea en cadena, en el orden rueda 1, rueda 2, rueda 3, Jetson, rueda 4, rueda 5, rueda 6. La Jetson queda en la mitad del bus, sin terminación.
+- **Terminación:** dos resistencias de 120 Ω, una en cada nodo de los extremos, y ninguna en los demás.
+  - Los módulos SN65HVD230 suelen traer una resistencia de 120 Ω ya soldada. En los nodos intermedios hay que retirarla.
+  - Con todo apagado, la resistencia entre CANH y CANL debe medir unos 60 Ω. Con tres terminaciones mide unos 40 Ω y el bus deja de ser confiable.
+  - Se mide cada vez que se agrega un nodo.
+- **Calibres previstos:**
+  - 16–18 AWG para las ramas de potencia, que se confirma al medir la corriente de los motores;
+  - unos 24 AWG para el bus CAN (cable Cat-5/6).
+
+Ver el diagrama en [Arquitectura del sistema](Arquitectura-del-sistema).
+
+- [pendiente: diagrama de cableado completo con longitudes de cable]
 
 ## Reglas de seguridad eléctrica
 
-- [pendiente: reglas de seguridad para conectar, cargar y operar la batería y las placas]
+- **Al desconectar:** retirar primero el positivo de la fuente principal.
+- **Al conectar:** asegurar todas las conexiones de tierra antes de aplicar potencia.
+- **XT60:** nunca conectar ni desconectar un conector XT60 con la rama energizada o con carga. El XT60 no tiene seguro: es una elección para la etapa de pruebas, y se prevé cambiarlo por un conector sellado con seguro antes de las pruebas en exteriores.
+- **Depuración:** con la placa alimentada por su regulador, el ST-Link o el adaptador USB-serial no deben alimentarla. Hay que desactivar "power target" en el ST-Link y dejar sin conectar el pin de 5 V del adaptador.
+- **Aislamiento USB:** cada dispositivo conectado por USB necesita su propio aislador USB para evitar lazos de tierra.
+- **Bus CAN:** medir CANH–CANL, con todo apagado, cada vez que se agrega un nodo. Debe dar unos 60 Ω.
+- [pendiente: reglas de carga y almacenamiento de la batería]
 
 ## Archivos de fabricación
 
@@ -71,6 +118,8 @@ Cada placa vigente trae el proyecto de KiCad 9 (`.kicad_pro`, `.kicad_sch`, `.ki
 - Módulo de rueda: [`WheelModule/gerbers/`](https://github.com/namontoy/RobertUN/tree/informe-final-63611/hardware/WheelModule/gerbers)
 
 Algunos modelos 3D de los componentes apuntan a rutas locales: la vista 3D de KiCad puede salir incompleta, pero la fabricación no se afecta.
+
+Referencias de fabricante que aparecen en los esquemáticos: TE 2461924-1 (DIP), Switch Components RF1-1A-DC-2-R-1 (interruptor), YKS MC00100 (reductores DC/DC), NDP6020P, 74HC595, 74HC125N y LM7805.
 
 - [pendiente: lista de componentes (BOM) de cada placa con referencias de compra]
 

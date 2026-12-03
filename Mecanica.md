@@ -24,7 +24,7 @@ La suspensión es pasiva: cada lado tiene un balancín (rocker) unido al chasis 
 ## Dirección doble Ackermann
 
 - Dirección en las cuatro ruedas de las esquinas (doble Ackermann); las dos ruedas centrales no giran.
-- Cada rueda de esquina tiene un motor NEMA 17 con caja reductora y un driver MKS SERVO42C.
+- Cada rueda de esquina tiene un motor NEMA 17 con una caja reductora cicloidal 19:1 impresa en 3D (eficiencia estimada del 50 al 65 %) y un driver MKS SERVO42C.
 - Torque de dirección medido: unos 3,5 N·m continuos seguros y 5,57 N·m de bloqueo a 1550 mA.
 - [pendiente: ángulo máximo de giro y radio de giro mínimo]
 

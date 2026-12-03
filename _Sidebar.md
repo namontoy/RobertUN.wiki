@@ -11,6 +11,7 @@
 - [Electrónica y potencia](Electronica-y-potencia)
 - [Firmware y bus CAN](Firmware-y-bus-CAN)
 - [Software y ROS 2](Software-y-ROS-2)
+  - [Guía de la Jetson Orin Nano con la ZED 2i](Guia-Jetson-Orin-Nano-ZED-2i)
   - [Guía de la Jetson Nano](Jetson-Nano)
 - [Brazo manipulador](Brazo-manipulador)
 - [Sensores ambientales](Sensores-ambientales)

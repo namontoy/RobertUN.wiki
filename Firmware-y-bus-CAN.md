@@ -13,7 +13,7 @@ El código está en [`firmware/projects/RobertUN_ModuleNode/`](https://github.co
 | Periférico | Pines | Velocidad | Uso |
 | --- | --- | --- | --- |
 | USART1 | PA9 TX / PA10 RX | 115200 8N1 | Consola de depuración (DMA) |
-| CAN1 | PB9 TX / PB8 RX | 250 kbit/s | Bus del rover, con transceptor SN65HVD230 |
+| CAN1 | PB9 TX / PB8 RX | 250 kbit/s | Bus del rover, con un transceptor SN65HVD230 propio en cada nodo |
 | UART4 | PA0 TX / PA1 RX | 38400 8N1 | Driver de dirección MKS SERVO42C |
 
 Módulos del firmware (en `Core/Src/`):
@@ -45,13 +45,14 @@ Cada nodo lee al arrancar un interruptor DIP de 4 posiciones (pines PB12 a PB15)
 | 7 a 14 | Reservados (expansión o banco de pruebas) |
 | 15 | Interruptor no instalado; el nodo no transmite |
 
+El comando STEER acepta ángulos de ±90° a la salida de la caja reductora.
+
 - [pendiente: qué rueda del rover corresponde a cada código del 1 al 6]
 
 ## Motores y drivers
 
-- **Tracción:** motor DC CQRobot 37D de 12 V con reductor 131:1 y encoder de cuadratura, gobernado por un puente H en la placa. Según su hoja de datos gira a 76 rpm sin carga, con un torque de bloqueo extrapolado de unos 4,4 N·m a 5,5 A.
-- **Dirección (solo esquinas):** motor NEMA 17 con caja reductora y driver MKS SERVO42C por UART. Torque medido: unos 3,5 N·m continuos seguros y 5,57 N·m de bloqueo a 1550 mA.
-- [pendiente: referencia del puente H del motor de tracción]
+- **Tracción:** motor DC CQRobot 37D de 12 V con reductor 131:1 y encoder de cuadratura, gobernado por un puente H DRV8874 (módulo en un zócalo de la placa, en modo PWM a 20 kHz). Los primeros ensayos usaron un DRV8833; el firmware sirve para los dos. Según su hoja de datos gira a 76 rpm sin carga, con un torque de bloqueo extrapolado de unos 4,4 N·m a 5,5 A.
+- **Dirección (solo esquinas):** motor NEMA 17 con caja reductora cicloidal 19:1 impresa en 3D y driver MKS SERVO42C por UART. Torque medido: unos 3,5 N·m continuos seguros y 5,57 N·m de bloqueo a 1550 mA.
 
 ## Protocolo CAN y CANopen
 

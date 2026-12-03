@@ -98,7 +98,7 @@ Lo que falta en cada objetivo está en [Trabajo futuro](Trabajo-futuro).
 ## Equipo
 
 - **Director:** Nerio Andrés Montoya Giraldo, Departamento de Física, Facultad de Ciencias, Sede Medellín.
-- **Estudiantes de Ingeniería Física que han participado:**
+- **Estudiantes que han participado:**
   - Manuel Santiago Martínez Hurtado – brazo manipulador (trabajo de grado, 2025)
   - Emir Andrés Pérez Flórez – sensado de corriente (trabajo de grado, 2025)
   - Alejandro Guarín Valderrama – control del rover con ROS (trabajo de grado previo al desembolso, base del proyecto)
@@ -106,7 +106,8 @@ Lo que falta en cada objetivo está en [Trabajo futuro](Trabajo-futuro).
   - Alexander Bustos Betancur – estudiante auxiliar, 2026
   - Emmanuel Angel
   - Marco Antonio Beltrán Pérez
+  - Jose Aldair Molina – cómputo a bordo y visión: [guía de configuración de la Jetson Nano](Jetson-Nano) (2025) y pruebas preliminares de percepción con YOLO11 en ROS 2 (2026)
+  - Luis Alejandro Otalvaro – colaboró en el desarrollo del sistema; autor de los planos de los perfiles y piezas del rocker-bogie
 
   Los dos estudiantes auxiliares, vinculados cinco meses en 2026, se encargaron de simular el rover en Isaac Sim y entrenar una red para la navegación autónoma, y de diseñar, analizar por elementos finitos y fabricar la suspensión rocker-bogie. [pendiente: qué tarea hizo cada uno]
-- **Jose Molina** – autor de la [guía de configuración de la Jetson Nano](Jetson-Nano).
 - **Docente colaborador:** profesor Brayan Patiño-Jurado, apoyo en el análisis de esfuerzos.
