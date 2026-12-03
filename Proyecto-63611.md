@@ -98,7 +98,7 @@ Lo que falta en cada objetivo está en [Trabajo futuro](Trabajo-futuro).
 ## Equipo
 
 - **Director:** Nerio Andrés Montoya Giraldo, Departamento de Física, Facultad de Ciencias, Sede Medellín.
-- **Estudiantes que han participado:**
+- **Estudiantes de Ingeniería Física que han participado:**
   - Manuel Santiago Martínez Hurtado – brazo manipulador (trabajo de grado, 2025)
   - Emir Andrés Pérez Flórez – sensado de corriente (trabajo de grado, 2025)
   - Alejandro Guarín Valderrama – control del rover con ROS (trabajo de grado previo al desembolso, base del proyecto)
